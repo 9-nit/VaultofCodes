@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Chocolate Cake Recipe</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="recipe-card">
+
+        <h1 class="recipe-title">Chocolate Cake</h1>
+        <h2 class="tagline">Delicious & Easy-to-Make Chocolate Cake</h2>
+        <img src="images/chocolate-cake.jpg" alt="Chocolate Cake" class="recipe-image" onclick="openLightbox(this)" />
+
+        <!-- Toggle Ingredients -->
+        <button class="toggle-btn" onclick="toggleSection('ingredients')">Show Ingredients</button>
+        <ul id="ingredients" class="ingredients-list hidden">
+            <li>2 cups flour</li>
+            <li>1 cup sugar</li>
+            <li>1/2 cup cocoa powder</li>
+            <li>2 eggs</li>
+            <li>1 cup milk</li>
+            <li>1/2 cup butter</li>
+        </ul>
+
+        <!-- Toggle Steps -->
+        <button class="toggle-btn" onclick="toggleSection('steps')">Show Steps</button>
+        <ol id="steps" class="steps-list hidden">
+            <li>Preheat oven to 180°C.</li>
+            <li>Mix dry ingredients.</li>
+            <li>Add wet ingredients and combine.</li>
+            <li>Pour into a pan and bake for 30 mins.</li>
+            <li>Let cool and serve.</li>
+        </ol>
+
+        <!-- Prep Info -->
+        <div class="prep-info">
+            <span>Prep Time: 45min</span>
+            <span>Servings: 8</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="success-message" class="success-message">✅ Recipe Completed!</p>
+
+        <!-- Timer Controls -->
+        <div id="timer-container" class="timer-container hidden">
+            <span id="timer-label">Time Remaining:</span>
+            <span id="timer">00:00</span>
+            <button id="start-timer-btn" onclick="startStepTimer()">Start Timer</button>
+        </div>
+
+        <!-- Control Buttons -->
+        <button id="start-btn" onclick="startCooking()">Start Cooking</button>
+        <button id="next-btn" onclick="nextStep()" disabled>Next</button>
+        <button id="reset-btn" onclick="resetProgress()">Reset Progress</button>
+    </div>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <span class="close-btn" onclick="closeLightbox(event)">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" />
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
